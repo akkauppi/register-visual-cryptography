@@ -45,6 +45,8 @@ The default seed is public, and seeded patterns are intended for print tests. Re
 
 Animation currently uses the classic technique. A multi-frame technique must deliberately support reusing its fixed-film mask across frames. The proof models offset, rotation, horizontal scale mismatch, and uniform toner opacity. Physical results also depend on film flatness, the guide, and the printer.
 
+The [implementation plan](docs/README.md) covers overlapping frame positions and a one-piece laser-cut key.
+
 ## GitHub Pages
 
 Push this repository to GitHub. Under the repository’s **Settings → Pages**, select **Deploy from a branch** and choose **main** and **/ (root)**. Assets use relative paths, so the app also works under a project URL. The `.nojekyll` file enables direct static serving.
