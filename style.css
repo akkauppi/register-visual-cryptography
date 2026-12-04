@@ -98,3 +98,15 @@ footer { border-top: 1px solid var(--ink); display: flex; justify-content: space
   #print-area, #print-area svg { display: block; }
   body { background: white; }
 }
+
+.controls input[type=number] {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--line);
+  padding: .48rem .62rem;
+  background: transparent;
+  color: var(--ink);
+  border-radius: 0;
+}
+.quality { margin: 0; padding: .5rem 1rem; border-top: 1px solid var(--line); }
+#stencil-controls button { margin: 0 .25rem .25rem 0; }

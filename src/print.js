@@ -1,30 +1,50 @@
 import { inkRuns } from './film.js';
+import { frameOffsets } from './layout.js';
 
-export function printSheet(model, pitch, { filmIndex = null, orientationMarks = false } = {}) {
+export function printSheet(model, pitch, { filmIndex = null, orientationMarks = false, stencilRim = 0 } = {}) {
   const margin = 12;
   const films = model.films.map((film, index) => ({ film, index }))
     .filter(({ index }) => filmIndex === null || filmIndex === index);
   const widest = Math.max(...films.map(({ film }) => film.width * pitch + (film.width > model.frameWidth ? 12 : 0)));
-  const landscape = widest > 210 - margin * 2;
+  const windowHeight = model.height * pitch;
+  const top = films.map(({ index }) => index === 1 && stencilRim ? stencilRim + 8 : 6);
+  let bottom = 27;
+  const origins = top.map(space => {
+    const y = bottom + space;
+    bottom = y + windowHeight + 14;
+    return y;
+  });
+  const requiredHeight = bottom + 12;
+  const requiredWidth = widest + 2 * margin;
+  const landscape = requiredWidth > 210 || requiredHeight > 297;
+  if (requiredWidth > (landscape ? 297 : 210) || requiredHeight > (landscape ? 210 : 297)) {
+    return { error: `Print needs ${Math.ceil(requiredWidth)} × ${Math.ceil(requiredHeight)} mm. Select one film or reduce the dimensions.` };
+  }
   const pageWidth = landscape ? 297 : 210;
   const pageHeight = landscape ? 210 : 297;
   const windowWidth = model.frameWidth * pitch;
-  const windowHeight = model.height * pitch;
+  const offsets = model.frameOffsets ?? frameOffsets(model.frameCount, model.frameWidth);
   const rows = films.map(({ film, index }, rowIndex) => {
-    const y = 30 + rowIndex * (windowHeight + 20);
+    const y = origins[rowIndex];
+    const markY = index === 1 ? y - stencilRim : y;
     const width = film.width * pitch;
     const isStrip = film.width > model.frameWidth;
     const path = [];
     inkRuns(film, (x, row, length) => path.push(`M${x} ${row}h${length}v1h-${length}z`));
-    const marks = Array.from({ length: isStrip ? model.frameCount : 1 }, (_, frame) => {
-      const x = margin + (frame + 0.5) * windowWidth;
-      const start = margin + frame * windowWidth;
-      const dots = orientationMarks ? `<g class="orientation-marks">${[start + 1, start + 2.5, start + windowWidth - 1].map(cx =>
-        `<circle cx="${cx}" cy="${y - 2.5}" r=".3"/>`).join('')}</g>` : '';
-      return `<path d="M${x} ${y - 2}v2" stroke="#000" stroke-width=".25"/><text x="${x}" y="${y - 3}" text-anchor="middle">${isStrip ? frame + 1 : '▲'}</text>${dots}`;
+    const stops = isStrip ? offsets : [0];
+    const labelEvery = isStrip ? Math.max(1, Math.ceil(3.5 / (offsets[1] * pitch))) : 1;
+    const compact = isStrip && offsets[1] < model.frameWidth;
+    const marks = stops.map((offset, frame) => {
+      const start = margin + offset * pitch;
+      const x = start + windowWidth / 2;
+      const dots = orientationMarks && (!compact || frame === 0) ? `<g class="orientation-marks">${[start + 1, start + 2.5, start + windowWidth - 1].map(cx =>
+        `<circle cx="${cx}" cy="${markY - 2.5}" r=".3"/>`).join('')}</g>` : '';
+      const label = frame % labelEvery === 0
+        ? `<text x="${x}" y="${markY - 3}" text-anchor="middle">${isStrip ? frame + 1 : '▲'}</text>` : '';
+      return `<path d="M${x} ${markY - 2}v2" stroke="#000" stroke-width=".25"/>${label}${dots}`;
     }).join('');
-    return `<text x="${margin}" y="${y - 8}">${isStrip ? 'Sliding strip B' : 'Film ' + 'ABC'[index]}</text>
-      <rect x="${margin - 1}" y="${y - 6}" width="${width + 2 + (isStrip ? 12 : 0)}" height="${windowHeight + 8}" fill="none" stroke="#666" stroke-width=".2" stroke-dasharray="1 1"/>
+    return `<text x="${margin}" y="${y - top[rowIndex] - 2}">${isStrip ? 'Sliding strip B' : 'Film ' + 'ABC'[index]}</text>
+      <rect x="${margin - 1}" y="${y - top[rowIndex]}" width="${width + 2 + (isStrip ? 12 : 0)}" height="${windowHeight + top[rowIndex] + 2}" fill="none" stroke="#666" stroke-width=".2" stroke-dasharray="1 1"/>
       ${marks}
       <path d="${path.join('')}" transform="translate(${margin} ${y}) scale(${pitch})" shape-rendering="crispEdges"/>
       ${isStrip ? `<text x="${margin + width + 2}" y="${y + windowHeight / 2}">TAB</text>` : ''}`;

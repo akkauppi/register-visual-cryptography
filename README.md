@@ -18,6 +18,12 @@ Run `npm start` with Python 3 and Node.js installed, then open <http://127.0.0.1
 
 PNG exports preserve the subpixel matrix at its native resolution, with transparent clear areas. Use the SVG or print sheet when physical sizing matters. Paper, printer drivers, and film can shift or scale artwork even at the same print settings.
 
+## Shorter pull and laser-cut keys
+
+Choose **Frame spacing** below **Full window** to share part of the strip between stops. **Use my reusable key** keeps Film A compatible with a key already printed at the same seed and geometry. **Design both films** can improve the reveal and requires a new A. Check each stop's readout for exact, intermediate, and reversed pixels. At 1 mm subpixels, the four-frame demo with 10 mm spacing needs a 60 mm strip and 30 mm of travel.
+
+Enable **Use a laser-cut key** to proof circular holes in an opaque sheet. Enter the dimensions verified on a sample of your stock. The initial values are an example profile. Download **Cut Film A (SVG)** for the through cuts and use **Marking template (SVG)** to mark the front. Apply kerf compensation in Register or in CAM according to the selected option. Select **Film B only** and print at actual size. Line up the pointer on A with the numbered ticks on B, which are positioned beyond the rim. Place white backing behind the strip.
+
 ## Still images
 
 - **Classic** uses 2×2 blocks. Its overlay has two or four black subpixels per block.

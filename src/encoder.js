@@ -1,3 +1,5 @@
+import { frameOffsets } from './layout.js';
+
 function coverMasks(total, [a, b]) {
   const overlap = a + b - total;
   const first = (1 << a) - 1;
@@ -97,5 +99,5 @@ export function encode(technique, frames, width, height, covers = [], random = r
       });
     });
   }
-  return { films, frameWidth, frameCount: frames.length, height: filmHeight };
+  return { films, frameWidth, frameCount: frames.length, height: filmHeight, frameOffsets: frameOffsets(frames.length, frameWidth) };
 }

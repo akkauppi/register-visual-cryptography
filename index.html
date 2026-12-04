@@ -51,7 +51,12 @@
         <h2>Print geometry</h2>
         <div class="fields">
           <div><label for="window-mm">Window</label><select id="window-mm"><option value="24">24 mm</option><option value="30" selected>30 mm</option><option value="36">36 mm</option><option value="40">40 mm</option></select></div>
-          <div><label for="pitch">Subpixel</label><select id="pitch"><option value="0.5">0.50 mm</option><option value="0.75">0.75 mm</option><option value="1" selected>1.00 mm</option><option value="1.25">1.25 mm</option><option value="1.5">1.50 mm</option></select></div>
+          <div><label for="pitch">Subpixel</label><select id="pitch"><option value="0.5">0.50 mm</option><option value="0.75">0.75 mm</option><option value="1" selected>1.00 mm</option><option value="1.25">1.25 mm</option><option value="1.5">1.50 mm</option><option value="custom">Custom</option></select></div>
+        </div>
+        <div id="custom-pitch-field" hidden><label for="custom-pitch">Custom subpixel (mm)</label><input id="custom-pitch" type="number" step="any" min="0.5" value="2"></div>
+        <div id="overlap-controls" hidden>
+          <label for="frame-step">Frame spacing</label><select id="frame-step"></select>
+          <div id="key-mode-field" hidden><label for="key-mode">Key strategy</label><select id="key-mode"><option value="reuse">Use my reusable key</option><option value="design">Design both films</option></select></div>
         </div>
         <p id="geometry" class="detail"></p>
       </section>
@@ -80,6 +85,7 @@
           <div id="stops" class="stops" aria-label="Frame stops"></div>
         </div>
       </div>
+      <p id="quality" class="detail quality" aria-live="polite" hidden></p>
       <div class="proof-foot"><span id="proof-detail"></span><span>Magnified preview</span></div>
     </section>
     <aside class="controls simulation" aria-label="Simulation and export">
@@ -96,6 +102,21 @@
         <select id="print-films"></select>
         <label class="check"><input id="orientation-marks" type="checkbox"> Add orientation marks</label>
         <button type="button" id="svg-download">Download print SVG</button>
+        <label class="check"><input id="use-stencil" type="checkbox"> Use a laser-cut key</label>
+        <div id="stencil-controls" hidden>
+          <div class="fields">
+            <div><label for="web">Min. web (mm)</label><input id="web" type="number" step="any" value="0.25"></div>
+            <div><label for="hole">Min. hole (mm)</label><input id="hole" type="number" step="any" value="0.50"></div>
+            <div><label for="kerf">Kerf (mm)</label><input id="kerf" type="number" step="any" value="0.10"></div>
+            <div><label for="error">Tolerance (mm)</label><input id="error" type="number" step="any" value="0.05"></div>
+            <div><label for="rim">Rim (mm)</label><input id="rim" type="number" step="any" value="4"></div>
+          </div>
+          <label for="compensation">Kerf compensation</label>
+          <select id="compensation"><option value="register">Register</option><option value="cam">CAM or service</option></select>
+          <p id="stencil-detail" class="detail" role="status"></p>
+          <button type="button" id="cut-svg">Cut Film A (SVG)</button>
+          <button type="button" id="marks-svg">Marking template (SVG)</button>
+        </div>
         <p class="detail" id="print-help">Print at actual size. Use the 50 mm line on the sheet to check the scale.</p>
       </section>
     </aside>
