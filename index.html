@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Make and test printable visual cryptography films and pull-tab animations.">
+  <title>Register — Visual cryptography workbench</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./src/app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="brand"><span class="mark" aria-hidden="true">⊞</span><h1>Register<span>.</span></h1></div>
+    <p>Visual cryptography workbench</p>
+    <button id="print" class="primary" type="button">Print sheet</button>
+  </header>
+  <main class="workbench">
+    <aside class="controls" aria-label="Artwork and print setup">
+      <section>
+        <h2>Artwork</h2>
+        <label for="project">Project</label>
+        <select id="project">
+          <option value="card">Christmas pull-tab</option>
+          <option value="still">Still image</option>
+        </select>
+        <div id="frame-count">
+          <label for="frames">Demo frames</label>
+          <select id="frames"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option></select>
+        </div>
+        <label for="source" id="source-label">Replace frames</label>
+        <input id="source" type="file" accept="image/*" multiple>
+        <p id="file-description" class="detail">Up to six images, in filename order.</p>
+        <button id="demo" class="quiet" type="button">Restore demo</button>
+        <p id="status" role="status" hidden></p>
+      </section>
+      <section>
+        <h2>Encoding</h2>
+        <label for="technique">Technique</label>
+        <select id="technique"></select>
+        <p id="technique-note" class="detail"></p>
+        <div id="covers" hidden>
+          <label for="cover-a">Cover A</label><input id="cover-a" type="file" accept="image/*">
+          <label for="cover-b">Cover B</label><input id="cover-b" type="file" accept="image/*">
+        </div>
+        <label class="check"><input id="dither" type="checkbox"> Dither uploaded artwork</label>
+        <label for="seed">Reusable key seed</label>
+        <input id="seed" type="text" value="register-demo" autocomplete="off" spellcheck="false" aria-describedby="seed-help">
+        <p id="seed-help" class="detail">The default seed is public and intended for print tests. Clear it for a fresh key.</p>
+      </section>
+      <section>
+        <h2>Print geometry</h2>
+        <div class="fields">
+          <div><label for="window-mm">Window</label><select id="window-mm"><option value="24">24 mm</option><option value="30" selected>30 mm</option><option value="36">36 mm</option><option value="40">40 mm</option></select></div>
+          <div><label for="pitch">Subpixel</label><select id="pitch"><option value="0.5">0.50 mm</option><option value="0.75">0.75 mm</option><option value="1" selected>1.00 mm</option><option value="1.25">1.25 mm</option><option value="1.5">1.50 mm</option></select></div>
+        </div>
+        <p id="geometry" class="detail"></p>
+      </section>
+    </aside>
+    <section class="proof" aria-labelledby="proof-title">
+      <div class="proof-head">
+        <h2 id="proof-title">Overlay proof</h2>
+        <div class="tabs" aria-label="Preview layer">
+          <button type="button" data-view="stack" aria-pressed="true">Stack</button>
+          <button type="button" data-view="fixed" aria-pressed="false">Film A</button>
+          <button type="button" data-view="moving" aria-pressed="false">Film B</button>
+        </div>
+      </div>
+      <div class="stage">
+        <div class="window">
+          <span class="cross top-left" aria-hidden="true"></span><span class="cross top-right" aria-hidden="true"></span>
+          <canvas id="preview" aria-label="Magnified film preview"></canvas>
+          <span class="cross bottom-left" aria-hidden="true"></span><span class="cross bottom-right" aria-hidden="true"></span>
+        </div>
+      </div>
+      <div class="transport" id="transport">
+        <button type="button" id="play">Play</button>
+        <div class="timeline">
+          <label for="position">Pull the strip <output id="frame-reading" for="position"></output></label>
+          <input id="position" type="range" min="0" max="3" step="0.002">
+          <div id="stops" class="stops" aria-label="Frame stops"></div>
+        </div>
+      </div>
+      <div class="proof-foot"><span id="proof-detail"></span><span>Magnified preview</span></div>
+    </section>
+    <aside class="controls simulation" aria-label="Simulation and export">
+      <section>
+        <div class="section-head"><h2>Registration</h2><button id="reset" class="quiet" type="button">Reset</button></div>
+        <p class="detail">Move film B relative to film A to test print and assembly tolerances.</p>
+        <div id="pair-picker" hidden><label for="pair">Overlay pair</label><select id="pair"><option value="01">A + B</option><option value="02">A + C</option><option value="12">B + C</option></select></div>
+        <div id="sliders"></div>
+      </section>
+      <section>
+        <h2>Export</h2>
+        <div id="exports" class="exports"></div>
+        <label for="print-films">Include in print sheet</label>
+        <select id="print-films"></select>
+        <button type="button" id="svg-download">Download print SVG</button>
+        <p class="detail" id="print-help">Print at actual size. Use the 50 mm line on the sheet to check the scale.</p>
+      </section>
+    </aside>
+  </main>
+  <footer><span>Images are processed on this device.</span><span>Print at 100% scale</span></footer>
+  <div id="print-area" aria-hidden="true"></div>
+  <style id="page-style"></style>
+</body>
+</html>
