@@ -245,7 +245,10 @@ new ResizeObserver(render).observe(canvas);
 
 function sheet() {
   const film = select('print-films');
-  return printSheet(state.model, Number(select('pitch')), film === '' ? null : Number(film));
+  return printSheet(state.model, Number(select('pitch')), {
+    filmIndex: film === '' ? null : Number(film),
+    orientationMarks: byId('orientation-marks').checked,
+  });
 }
 function preparePrint() {
   const { svg, landscape } = sheet();

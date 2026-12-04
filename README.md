@@ -31,6 +31,8 @@ PNG exports preserve the subpixel matrix at its native resolution, with transpar
 2. Load new artwork with the same seed, technique, window, and subpixel size. In either cover mode, also keep cover A and its dithering setting the same.
 3. Switch to **Film B only** and print the new image or strip to overlay with the original film A.
 
+Enable **Add orientation marks** on both printouts if you want an orientation check. Match the two dots at upper left and the single dot at upper right. The dots sit outside the window and repeat at every stop on the strip.
+
 The default seed is public, and seeded patterns are intended for print tests. Reusing the same key can reveal relationships between different images. For private still-image shares, clear the seed to use fresh browser cryptographic randomness and generate a new pair for each image. The pull-tab inherently reuses the fixed film across its positions, so comparisons along the strip can reveal which pixels changed between frames.
 
 ## Architecture

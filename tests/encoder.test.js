@@ -70,14 +70,20 @@ test('print sheet uses physical units and turns wide strips to landscape', () =>
   const large = encode(techniques.classic, demo(20, 20, 2, 6), 20, 20);
   assert.equal(printSheet(large, 1).landscape, true);
   assert.match(printSheet(large, 1).svg, /width="297mm" height="210mm"/);
-  const keySheet = printSheet(large, 1, 0);
+  const keySheet = printSheet(large, 1, { filmIndex: 0 });
   assert.equal(keySheet.landscape, false);
   assert.match(keySheet.svg, />Film A<\/text>/);
   assert.doesNotMatch(keySheet.svg, /Sliding strip B/);
-  const stripSheet = printSheet(large, 1, 1);
+  assert.doesNotMatch(keySheet.svg, /orientation-marks/);
+  const stripSheet = printSheet(large, 1, { filmIndex: 1, orientationMarks: true });
   assert.equal(stripSheet.landscape, true);
   assert.match(stripSheet.svg, /Sliding strip B/);
   assert.doesNotMatch(stripSheet.svg, />Film A<\/text>/);
+  assert.equal(stripSheet.svg.match(/class="orientation-marks"/g).length, 6);
+  const markedKey = printSheet(large, 1, { filmIndex: 0, orientationMarks: true });
+  const firstMarks = svg => svg.match(/<g class="orientation-marks">.*?<\/g>/)[0];
+  assert.equal(firstMarks(markedKey.svg), firstMarks(stripSheet.svg));
+  assert.match(firstMarks(markedKey.svg), /cx="13".*cx="14.5".*cx="51"/);
 });
 
 test('a seeded classic key stays identical across stills and multi-frame strips', () => {
